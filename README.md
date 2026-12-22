@@ -11,7 +11,7 @@ Install pnpm if you don't have it:
 
 ```bash
 npm install -g pnpm
-```
+```               
 
 ## Getting Started
 
