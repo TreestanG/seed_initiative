@@ -1,5 +1,8 @@
 {
   "framework": "vite",
+  "git": {
+    "deploymentEnabled": { "master": false }
+  },
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
   "headers": [

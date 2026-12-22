@@ -1,0 +1,44 @@
+name: Deploy to Vercel
+
+# Deploys every push to master, whoever pushed it. Vercel's own Git integration
+# blocks commits from people without access to the Vercel project, so it is
+# turned off for master in vercel.json.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time, so an older commit can't finish last and go live.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: team_eydDeqHtExxbbWKoVyTO2okP
+      VERCEL_PROJECT_ID: prj_mqNh2F50tCvbHwLap4MZIewOt3Ib
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Check that the token is set
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Add a VERCEL_TOKEN secret in the repository's Actions settings."
+            exit 1
+          fi
+      - name: Deploy to production
+        run: npx --yes vercel@69.7.0 deploy --prod --yes --token="$VERCEL_TOKEN"
