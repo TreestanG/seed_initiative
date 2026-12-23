@@ -1,3 +1,4 @@
+
 import { Check, Info, X } from "lucide-react";
 import { Hero } from "@/components/sections/Hero";
 import { PageMeta } from "@/components/sections/PageMeta";
@@ -37,26 +38,6 @@ export function SponsorsPage() {
 					<div className="container sponsors-section">
 						<div className="sponsors-heading">
 							<h2>Program Sponsors</h2>
-							<p>
-								We are extremely thankful to every sponsor who has helped us
-								come this far.
-							</p>
-						</div>
-
-						<div className="sponsor-logo-grid">
-							<a
-								href="https://www.codeninjas.com"
-								target="_blank"
-								rel="noreferrer"
-								className="sponsor-logo-card"
-								
-							>	
-								<img
-									src="/media/code-ninjas.webp"
-									alt="Code Ninjas sponsor logo"
-									loading="lazy"
-								/>
-							</a>
 						</div>
 
 						<p className="sponsors-become">
